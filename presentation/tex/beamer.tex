@@ -1,0 +1,65 @@
+\documentclass[10pt]{beamer}
+\usetheme[progressbar=frametitle, numbering=fraction]{metropolis}
+\usepackage{appendixnumberbeamer}
+\usepackage{booktabs}
+\usepackage{pgfplots}
+\usepackage{physics}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{mathtools}
+\usepackage{bibentry} % inline refereces
+
+
+% Define colors
+\definecolor{pink}{RGB}{248, 39, 91}
+\definecolor{orange}{RGB}{255, 87, 74}
+\definecolor{salamon}{RGB}{255, 115, 125}
+\definecolor{darkviolet}{RGB}{61, 47, 104}
+
+\setbeamercolor{normal text}{fg=darkviolet, bg=white}
+\setbeamercolor{alerted text}{fg=pink}
+\setbeamercolor{example text}{fg=darkviolet}
+\setbeamercolor{palette primary}{bg=darkviolet}
+\setbeamercolor{bibliography entry location}{fg=darkviolet}
+\setbeamercolor{progress bar}{fg=pink}
+
+\makeatletter
+\setlength{\metropolis@titleseparator@linewidth}{2pt}
+\setlength{\metropolis@progressonsectionpage@linewidth}{2pt}
+\setlength{\metropolis@progressinheadfoot@linewidth}{2pt}
+\makeatother
+
+
+% Beginning of presentation
+\title{A beamer presentation}
+\subtitle{Nice latex file}
+\author{Nobody Knows}
+\institute{Faculty of Mathematics and Physics, Charles University}
+\date{\today}
+\AtBeginSection[]
+{
+	\begin{frame}
+		\frametitle{This will show up each time a new section begins}
+		\tableofcontents[currentsection]
+	\end{frame}
+}
+%
+\begin{document}
+	
+\maketitle
+
+\begin{section}{Introduction}
+	\begin{frame}{Test slide}
+		Test
+	\end{frame}
+\end{section}
+
+\begin{section}{Advanced introduction}
+	\begin{frame}{Sliding test}
+		This
+	\end{frame}
+\end{section}
+
+\end{document}
+
+

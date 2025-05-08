@@ -18,7 +18,7 @@ The project aims to compare two numerical methods, the Finite Element Method (FE
 Flow around a cylinder is a [classical benchmark experiment](https://wwwold.mathematik.tu-dortmund.de/~featflow/en/benchmarks/cfdbenchmarking/flow/dfg_benchmark1_re20.html). The goal is to simulate a stationary flow of viscous incompressible Newtonian fluid in a 2D pipe geometry with a round obstacle. 
 
 ### Equations
-The system is governed by the stationary incompressible Navier-Stokes equations:
+The system is governed by the stationary incompressible (Navier-)Stokes equations:
 $$ - \nu \Delta \textbf{u} + (\textbf{u} \cdot \nabla)\textbf{u} + \nabla p = 0 \, \text{in} \, \Omega \\
 \nabla \cdot \textbf{u} = 0 \, \text{in} \, \Omega $$
 with $\textbf{u} = (u_1, u_2)$ being the velocity field, $\nu$ being the (kinematic) viscosity and $p$ is the pressure. The parameters of the fluid are
