@@ -1,93 +1,96 @@
-# sph-X-fenics_NMMO403
+# About
+
+This repositary serves as a zapocet project under the subject NMMO403. There are 3 main directories:
+
+- scripts
+- presentation
+- results,
+
+each of them having a non-suprising content. 
+
+# The plan
+
+## Methods
+The project aims to compare two numerical methods, the Finite Element Method (FEM) and the Smoothed Particles Hydrodynamics (SPH) method, in a standard benchmark experiment - a flow around a cylinder. FEM is implemented in the [FEniCS project](https://fenicsproject.org/) written in Python, whereas SPH is implemented in the [SmoothedParticles.jl](https://github.com/OndrejKincl/SmoothedParticles.jl) package written in Julia.
+ 
+## Formulation of the problem
+
+Flow around a cylinder is a [classical benchmark experiment](https://wwwold.mathematik.tu-dortmund.de/~featflow/en/benchmarks/cfdbenchmarking/flow/dfg_benchmark1_re20.html). The goal is to simulate a stationary flow of viscous incompressible Newtonian fluid in a 2D pipe geometry with a round obstacle. 
+
+### Equations
+The system is governed by the stationary incompressible Navier-Stokes equations:
+$$ - \nu \Delta \textbf{u} + (\textbf{u} \cdot \nabla)\textbf{u} + \nabla p = 0 \, \text{in} \, \Omega \\
+\nabla \cdot \textbf{u} = 0 \, \text{in} \, \Omega $$
+with $\textbf{u} = (u_1, u_2)$ being the velocity field, $\nu$ being the (kinematic) viscosity and $p$ is the pressure. The parameters of the fluid are
+
+- $\rho = 1.0$,
+- $\nu = 0.001$,
+
+and the domain $\Omega$ is given as $\Omega = [0, 2.2] \times [0,0.41] \setminus B_r((0.2, 0.2))$, where $B_r((0.2,0.2)) \sub \mathbb{R}^2$ is a ball centered at $(0.2,0.2)$ with the radius $r$, which is taken to be $r = 0.05$.
+
+![Geometry of the problem. [Source](https://wwwold.mathematik.tu-dortmund.de/~featflow/en/benchmarks/cfdbenchmarking/flow/dfg_benchmark1_re20.html)](problem_geometry.png)
+
+*Geometry of the problem. [Source](https://wwwold.mathematik.tu-dortmund.de/~featflow/en/benchmarks/cfdbenchmarking/flow/dfg_benchmark1_re20.html)*
 
 
+### Boundary conditions
+Denote $\Gamma_1 = [0,2.2] \times \{0\}, \Gamma_2 = [0,2.2] \times \{0.41\}, \Gamma_3 = \{0\} \times [0,0.41], \Gamma_4 = \{2.2\} \times [0,0.41]$ as the lower, upper, left and right boundary wall and $S = \partial B_r((0.2,0.2))$ as the surface of the cylinder.
 
-## Getting started
+No-slip boundary conditions for the velocity are prescribed on $\Gamma_1, \Gamma_2, S$, meaning 
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+$$\textbf{u} = 0 \, \text{on} \, \Gamma_1 \cup \Gamma_2 \cup S,$$
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+whereas a parabolic inflow profile is prescribed on the left boundary wall $\Gamma_3$
 
-## Add your files
+$$\textbf{u}(0,y) = \Big( \frac{4Uy(0.41-y)}{0.41^2},0\Big), \, \text{on} \, \Gamma_3,$$
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+with $U = 0.3$ being the (maximum) inflow velocity. Finally, on the right boundary wall $\Gamma_4$ (i.e., at the outflow), do-nothing boundary condition is prescribed
 
-```
-cd existing_repo
-git remote add origin https://gitlab.karlin.mff.cuni.cz/belank/sph-x-fenics_nmmo403.git
-git branch -M main
-git push -uf origin main
-```
+$$\nu \frac{\partial \textbf{u}}{\partial\textbf{n}} = p \textbf{n} \, \text{on} \, \Gamma_4,$$
 
-## Integrate with your tools
+where $\textbf{n} = (n_1, n_2, 0)$ is the outer unit normal to $\Gamma_4$.
 
-- [ ] [Set up project integrations](https://gitlab.karlin.mff.cuni.cz/belank/sph-x-fenics_nmmo403/-/settings/integrations)
 
-## Collaborate with your team
+With these parameters, the mean velocity becomes 
+$$U_{\text{mean}} = \frac{2}{3} U = 0.2,$$
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+the characteristic length is 
+$$ L = 2 \cdot r = 0.1, $$
 
-## Test and Deploy
+and the resulting Reynolds number
 
-Use the built-in continuous integration in GitLab.
+$$ \text{Re} = \frac{U_{\text{mean}} L}{\nu} = 20.$$
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+## Evaluation
 
-***
+### Important quantities
 
-# Editing this README
+Of interest will be the drag and lift forces
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+$$(F_D, F_L) = \int_S \sigma \textbf{n}\, \text{dS}, $$
+where $\textbf{n}$ is the outer unit normal to the circle $S$ and $\mathbb{\sigma} = \nu \nabla \textbf{u} - p \mathbb{I}$ is the stress tensor. The forces can also be calculated as
 
-## Suggestions for a good README
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+$$F_D = \int_S \Big( \nu \frac{\partial u_{t_1}}{\partial \textbf{n}} n_2 - p n_1\Big) \, \text{dS}, F_L = -\int_S \Big( \nu \frac{\partial u_{t_2}}{\partial \textbf{n}} n_1 + p n_2\Big) \, \text{dS},$$
+where $u_{t_1} = \textbf{u} \cdot \textbf{t}_1, u_{t_2}=\textbf{u} \cdot \textbf{t}_2$ are projections of $\textbf{u}$ in the directions $\textbf{t}_1 = (n_2, - n_1, 0), \textbf{t}_2 = (0,0,1)$ tangential to the cylinder surface.
 
-## Name
-Choose a self-explaining name for your project.
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+From the drag and lift forces, the dimensionless drag and lift coefficients $C_D, C_L$ can be calculated
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+$$C_D = \frac{2}{U_{\text{mean}}^2 L} F_D, C_L = \frac{2}{U_{\text{mean}}^2 L} F_L.$$
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+Together with $C_D$ and $C_L$ we will also measure 
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+$$p_{\text{diff}} = p((0.15, 0.2)) - p((0.25,0.2)),$$
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+the difference of pressure at the points $(0.15, 0.2)$ and $(0.25, 0.2).$
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+### Reference results
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+We will compare our results with the reference results from the [benchmark details](https://wwwold.mathematik.tu-dortmund.de/~featflow/en/benchmarks/cfdbenchmarking/flow/dfg_benchmark1_re20.html)
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+$$ C_D = 5.57953523384$$
+$$ C_L = 0.010618948146$$
+$$ p_{\text{diff}} = 0.11752016697$$
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
