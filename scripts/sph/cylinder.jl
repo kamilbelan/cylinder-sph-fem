@@ -13,7 +13,7 @@ const cyl_r = 5e-2 	#radius of the cylinder
 
 #particle size
 
-const N = 40 		#"fineness" parameter of the simulation
+const N = 40		#"fineness" parameter of the simulation
 const dr = 2.0*pi*cyl_r/N 	#number of particles that form the circumference of the cylinder
 const h0=2.4*dr 		#a heuristic choice
 const bc_width = 6*dr 	#a heuristic choice
@@ -30,7 +30,7 @@ const μ = 0.1*h0*c 	#parameter for pressure stabilization
 
 #temporal parameters
 const dt = 0.1*h0/c 	#time step
-const t_end = 20.0 	#end of the simulation
+const t_end = 20 	#end of the simulation
 const dt_frame = max(dt, t_end/200) 	#how often is data saved
 const t_acc = 1.0 	#time to accelerate to full speed
 const t_measure = t_end/2 	#when to start computing drag and lift
@@ -62,9 +62,9 @@ end
 
 #create the system
 function make_system()
-	domain = Rectangle(-bc_width, -dom_width/2 - bc_width, dom_length+bc_width, dom_width/2+bc_width)
+	domain = Rectangle(-bc_width, -dom_width/2 - bc_width, dom_length, dom_width/2+bc_width)
 	sys = ParticleSystem(Particle, domain, h0)
-	import_particles!(sys, "/usr/users/belank/nmmo403/project/sph/cylinder.vtp", x -> Particle(x))
+	import_particles!(sys, "cylinder.vtp", x -> Particle(x))
 	return sys
 end
 
@@ -73,7 +73,7 @@ function add_new_particles!(sys::ParticleSystem)
 	for p in sys.particles
 		if p.type == INFLOW && p.x[1]>= 0 #CHECK BORDERS
 			p.type = FLUID
-			x = p.x = bc_width*VECX
+			x = p.x - bc_width*VECX
 			newp = Particle(x,INFLOW)
 			push!(new_particles, newp)
 		end
@@ -128,7 +128,7 @@ function gravity(p::Particle)
 end
 
 function calculate_force(obstacle::Vector{Particle})::RealVector
-	F = sum(p -> p.m*p.a, obstacle)
+	F = sum(p -> p.m*p.Du, obstacle)
 	C = 2.0*F/(L_char*U_mean^2)
 	return C
 end
@@ -141,6 +141,7 @@ function accelerate!(p::Particle)
 end
 
 function move!(p::Particle)
+	p.Du = VEC0
 	if p.type == FLUID || p.type == INFLOW
 		p.x += p.u*dt
 	end
