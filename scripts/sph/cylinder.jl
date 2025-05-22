@@ -1,6 +1,7 @@
 module cylinder
 
 using SmoothedParticles
+using Printf
 
 #geometry
 
@@ -53,16 +54,17 @@ mutable struct Particle <: AbstractParticle
 	Dh::Float64 	#smoothing length rate
 	type::Float64	#particle type
 
-	function Particle(x::RealVector, type::Float64)
-		obj = new(x,VEC0,VEC0, rho0, 0.0, rho0*dr^2, 0.0,h0,0.0 FLUID)
+	Particle(x::RealVector, type=FLUID) = begin
+		return new(x,VEC0,VEC0,rho0,0.0,rho0*dr^2,0.0,h0,0.0,type)
 	end
+
 end
 
 #create the system
 function make_system()
 	domain = Rectangle(-bc_width, -dom_width/2 - bc_width, dom_length+bc_width, dom_width/2+bc_width)
 	sys = ParticleSystem(Particle, domain, h0)
-	import_partices!(sys, "cylinder.vtp", x -> Particle(x))
+	import_particles!(sys, "/usr/users/belank/nmmo403/project/sph/cylinder.vtp", x -> Particle(x))
 	return sys
 end
 
@@ -146,7 +148,7 @@ end
 
 function main()
 	sys = make_system()
-		out = new_pwd_file("../../results/sph")
+		out = new_pvd_file("../../results/sph")
 	save_frame!(out, sys, :u, :P, :ρ, :type)
 	C_SPH = VEC0
 	C_ref = RealVector(5.57953523384, 0.010618948146, 0.0)
@@ -168,7 +170,7 @@ function main()
 	apply!(sys,balance_of_momentum!)
 	apply!(sys,accelerate!)
 
-	if t > t_measeure
+	if t > t_measure
 		nsamples += 1
 		C_SPH += calculate_force(obstacle)
 	end
@@ -190,6 +192,7 @@ function main()
 	@show C_SPH
 	@show C_ref
 	println("relative error = ",100*relative_error, "%")
+end
 end
 
 
