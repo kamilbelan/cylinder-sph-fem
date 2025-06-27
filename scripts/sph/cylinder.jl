@@ -13,7 +13,7 @@ const cyl_r = 5e-2 	#radius of the cylinder
 
 #particle size
 
-const N = 40		#"fineness" parameter of the simulation
+const N = 120		#"fineness" parameter of the simulation
 const dr = 2.0*pi*cyl_r/N 	#number of particles that form the circumference of the cylinder
 const h0=2.4*dr 		#a heuristic choice
 const bc_width = 6*dr 	#a heuristic choice
@@ -64,7 +64,7 @@ end
 function make_system()
 	domain = Rectangle(-bc_width, -dom_width/2 - bc_width, dom_length, dom_width/2+bc_width)
 	sys = ParticleSystem(Particle, domain, h0)
-	import_particles!(sys, "cylinder.vtp", x -> Particle(x))
+	import_particles!(sys, "/usr/users/belank/nmmo403/sph-x-fenics_nmmo403/scripts/sph/cylinder.vtp", x -> Particle(x))
 	return sys
 end
 
