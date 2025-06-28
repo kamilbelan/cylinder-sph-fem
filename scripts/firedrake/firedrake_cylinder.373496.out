@@ -1,0 +1,6 @@
+=== JOB START Sat 28 Jun 2025 12:00:15 PM UTC on r41 ===
+Running on 32 MPI ranks
+PETSc version: {'major': 3, 'minor': 20, 'subminor': 5, 'release': False, 'date': '2024-03-22 13:06:44 +0000', 'authorinfo': ('The PETSc Team', 'petsc-maint@mcs.anl.gov', 'https://petsc.org/')}
+Firedrake: 0+unknown
+mpi4py: 3.1.4 petsc4py: 3.20.5
+--- launching MPI job ---
