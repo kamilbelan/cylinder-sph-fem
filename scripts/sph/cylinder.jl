@@ -30,7 +30,7 @@ const μ = 0.1*h0*c 	#parameter for pressure stabilization
 
 #temporal parameters
 const dt = 0.1*h0/c 	#time step
-const t_end = 20 	#end of the simulation
+const t_end = 40 	#end of the simulation
 const dt_frame = max(dt, t_end/200) 	#how often is data saved
 const t_acc = 1.0 	#time to accelerate to full speed
 const t_measure = t_end/2 	#when to start computing drag and lift
@@ -64,7 +64,7 @@ end
 function make_system()
 	domain = Rectangle(-bc_width, -dom_width/2 - bc_width, dom_length, dom_width/2+bc_width)
 	sys = ParticleSystem(Particle, domain, h0)
-	import_particles!(sys, "/usr/users/belank/nmmo403/sph-x-fenics_nmmo403/scripts/sph/cylinder.vtp", x -> Particle(x))
+	import_particles!(sys, "cylinder.vtp", x -> Particle(x))
 	return sys
 end
 
@@ -106,7 +106,7 @@ end
 function set_pressure!(p::Particle)
 	if p.x[1]>= - bc_width + h0
 		p.ρ += p.Dρ*dt
-		p.h+=p.Dh*dt
+		#p.h+=p.Dh*dt
 	end
 	p.Dρ=0.0
 	p.Dh=0.0
@@ -166,7 +166,7 @@ function main()
 	apply!(sys,p->set_inflow_speed!(p,t))
 	create_cell_list!(sys)
 	apply!(sys,balance_of_mass!)
-	apply!(sys,balance_of_smoothing!)
+	#apply!(sys,balance_of_smoothing!)
 	apply!(sys,set_pressure!)
 	apply!(sys,balance_of_momentum!)
 	apply!(sys,accelerate!)

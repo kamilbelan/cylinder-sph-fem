@@ -130,7 +130,7 @@ def solve_bench(mesh, labels, degree=1):
 viz_file=VTKFile("output/bench_flow.pvd", adaptive=True)
 
 # polynomial degree
-k=2
+k=4
 
 # loop over mesh sizes
 for h in [0.1, 0.01] :
