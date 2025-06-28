@@ -13,7 +13,7 @@ const cyl_r = 5e-2 	#radius of the cylinder
 
 #particle size
 
-const N = 120		#"fineness" parameter of the simulation
+const N = 40		#"fineness" parameter of the simulation
 const dr = 2.0*pi*cyl_r/N 	#number of particles that form the circumference of the cylinder
 const h0=2.4*dr 		#a heuristic choice
 const bc_width = 6*dr 	#a heuristic choice
@@ -30,7 +30,7 @@ const μ = 0.1*h0*c 	#parameter for pressure stabilization
 
 #temporal parameters
 const dt = 0.1*h0/c 	#time step
-const t_end = 40 	#end of the simulation
+const t_end = 10 	#end of the simulation
 const dt_frame = max(dt, t_end/200) 	#how often is data saved
 const t_acc = 1.0 	#time to accelerate to full speed
 const t_measure = t_end/2 	#when to start computing drag and lift
@@ -106,7 +106,7 @@ end
 function set_pressure!(p::Particle)
 	if p.x[1]>= - bc_width + h0
 		p.ρ += p.Dρ*dt
-		#p.h+=p.Dh*dt
+		p.h+=p.Dh*dt
 	end
 	p.Dρ=0.0
 	p.Dh=0.0
@@ -114,17 +114,17 @@ function set_pressure!(p::Particle)
 end
 
 @inbounds function balance_of_momentum!(p::Particle, q::Particle, r::Float64)
-	ker = q.m*rDwendland2(p.h,r)
+	ker = (q.m/q.ρ)*rDwendland2(p.h,r)
 	x_pq = p.x - q.x
-	p.Du += - ker*(p.P/p.ρ^2 + q.P/q.ρ^2)*x_pq
-	p.Du += 8.0*ker*μ/(p.ρ*q.ρ)*dot(p.u-q.u,x_pq)/(r*r + 0.0025*(p.h+q.h)^2)*x_pq
+	p.Du += - p.ρ*ker*(p.P/p.ρ^2 + q.P/q.ρ^2)*x_pq
+	p.Du += p.ρ*8.0*ker*μ/(p.ρ*q.ρ)*dot(p.u-q.u,x_pq)/(r*r + 0.0025*(p.h+q.h)^2)*x_pq
 end
 
 # (rescaled since nondimenzionalitaon) gravitational force
 function gravity(p::Particle)
 	f = RealVector(cyl_x - p.x[1], -p.x[2], 0.0) #CHECK BOUNDARIES
 	absf2 = (cyl_x - p.x[1])^2 + p.x[2]^2
-	return 0.3*U^2/absf2*f
+	return 0.3*U^2*f/absf2
 end
 
 function calculate_force(obstacle::Vector{Particle})::RealVector
@@ -149,8 +149,8 @@ end
 
 function main()
 	sys = make_system()
-		out = new_pvd_file("../../results/sph")
-	save_frame!(out, sys, :u, :P, :ρ, :type)
+		#out = new_pvd_file("../../results/sph")
+	#save_frame!(out, sys, :u, :P, :ρ, :type)
 	C_SPH = VEC0
 	C_ref = RealVector(5.57953523384, 0.010618948146, 0.0)
 	nsteps = Int64(round(t_end/dt))
@@ -166,7 +166,7 @@ function main()
 	apply!(sys,p->set_inflow_speed!(p,t))
 	create_cell_list!(sys)
 	apply!(sys,balance_of_mass!)
-	#apply!(sys,balance_of_smoothing!)
+	apply!(sys,balance_of_smoothing!)
 	apply!(sys,set_pressure!)
 	apply!(sys,balance_of_momentum!)
 	apply!(sys,accelerate!)
@@ -183,10 +183,10 @@ function main()
 		println("# of particles = ", length(sys.particles))
 		println("C_D = ", C_SPH[1]/nsamples)
 		println("C_L = ", C_SPH[2]/nsamples)
-		save_frame!(out,sys,:u,:P,:ρ,:type)
+		#save_frame!(out,sys,:u,:P,:ρ,:type)
 	end
 	end
-	save_pvd_file(out)
+	#save_pvd_file(out)
 	println()
 	C_SPH = C_SPH/nsamples
 	relative_error = norm(C_SPH - C_ref)/norm(C_ref)

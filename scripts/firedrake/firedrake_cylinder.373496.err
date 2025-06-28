@@ -1,5 +1,0 @@
-Using system: gcc/9.4.0 
-Loaded: openmpi/4.1.6-gcc9.4.0 
-Loaded: firedrake/master 
-/usr/local/pkg/Installs/linux-ubuntu20.04-skylake_avx512/gcc9.4.0/firedrake-install/develop/l55mxtkixzt7llxh/firedrake/lib/python3.9/site-packages/pytools/__init__.py:2489: UserWarning: unable to find git revision
-  warn("unable to find git revision")

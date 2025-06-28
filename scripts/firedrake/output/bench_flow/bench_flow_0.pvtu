@@ -19,9 +19,5 @@
 <Piece Source="bench_flow_0_9.vtu" />
 <Piece Source="bench_flow_0_10.vtu" />
 <Piece Source="bench_flow_0_11.vtu" />
-<Piece Source="bench_flow_0_12.vtu" />
-<Piece Source="bench_flow_0_13.vtu" />
-<Piece Source="bench_flow_0_14.vtu" />
-<Piece Source="bench_flow_0_15.vtu" />
 </PUnstructuredGrid>
 </VTKFile>

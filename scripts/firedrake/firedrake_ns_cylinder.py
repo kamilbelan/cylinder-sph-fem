@@ -8,6 +8,7 @@ from netgen.geom2d import SplineGeometry, CSG2d, Circle, Rectangle
 import numpy as np
 
 from mpi4py import MPI
+print(f"Running Firedrake on {MPI.COMM_WORLD.Get_size()} MPI ranks.")
 from petsc4py import PETSc
 PETSc.Sys.Print(f"{PETSc.Sys.getVersionInfo()=}")
 
@@ -15,6 +16,7 @@ comm = PETSc.COMM_WORLD
 rank = PETSc.COMM_WORLD.Get_rank()
 print_= print
 print = PETSc.Sys.Print
+
 
 # solver parameters
 lu = {
