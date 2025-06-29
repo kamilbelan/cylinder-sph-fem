@@ -3,7 +3,7 @@
 This repositary serves as a zapocet project under the subject NMMO403. There are 3 main directories:
 
 - scripts
-- presentation
+- report,
 - results,
 
 each of them having a non-suprising content. 
@@ -11,7 +11,7 @@ each of them having a non-suprising content.
 # The plan
 
 ## Methods
-The project aims to compare two numerical methods, the Finite Element Method (FEM) and the Smoothed Particles Hydrodynamics (SPH) method, in a standard benchmark experiment - a flow around a cylinder. FEM is implemented in the [FEniCS project](https://fenicsproject.org/) written in Python, whereas SPH is implemented in the [SmoothedParticles.jl](https://github.com/OndrejKincl/SmoothedParticles.jl) package written in Julia.
+The project aims to compare two numerical methods, the Finite Element Method (FEM) and the Smoothed Particles Hydrodynamics (SPH) method, in a standard benchmark experiment - a flow around a cylinder. FEM is implemented in the [Firedrake project](https://www.firedrakeproject.org/) written in Python, whereas SPH is implemented in the [SmoothedParticles.jl](https://github.com/OndrejKincl/SmoothedParticles.jl) package written in Julia.
  
 ## Formulation of the problem
 
@@ -79,18 +79,11 @@ From the drag and lift forces, the dimensionless drag and lift coefficients $C_D
 
 $$C_D = \frac{2}{U_{\text{mean}}^2 L} F_D, C_L = \frac{2}{U_{\text{mean}}^2 L} F_L.$$
 
-Together with $C_D$ and $C_L$ we will also measure 
-
-$$p_{\text{diff}} = p((0.15, 0.2)) - p((0.25,0.2)),$$
-
-the difference of pressure at the points $(0.15, 0.2)$ and $(0.25, 0.2).$
-
 ### Reference results
 
 We will compare our results with the reference results from the [benchmark details](https://wwwold.mathematik.tu-dortmund.de/~featflow/en/benchmarks/cfdbenchmarking/flow/dfg_benchmark1_re20.html)
 
 $$ C_D = 5.57953523384$$
 $$ C_L = 0.010618948146$$
-$$ p_{\text{diff}} = 0.11752016697$$
 
 

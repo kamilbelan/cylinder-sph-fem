@@ -1,0 +1,556 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{nyt/global//global/global/global}
+    \entry{featflowDFGFlowCylinder}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=cca73cfa2f2a1ba53d7ecc236b6089b3}{%
+           family={FeatFlow},
+           familyi={F\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {CFD Benchmarking project}%
+      }
+      \strng{namehash}{cca73cfa2f2a1ba53d7ecc236b6089b3}
+      \strng{fullhash}{cca73cfa2f2a1ba53d7ecc236b6089b3}
+      \strng{fullhashraw}{cca73cfa2f2a1ba53d7ecc236b6089b3}
+      \strng{bibnamehash}{cca73cfa2f2a1ba53d7ecc236b6089b3}
+      \strng{authorbibnamehash}{cca73cfa2f2a1ba53d7ecc236b6089b3}
+      \strng{authornamehash}{cca73cfa2f2a1ba53d7ecc236b6089b3}
+      \strng{authorfullhash}{cca73cfa2f2a1ba53d7ecc236b6089b3}
+      \strng{authorfullhashraw}{cca73cfa2f2a1ba53d7ecc236b6089b3}
+      \field{sortinit}{F}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{url}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{{{DFG}} Flow around a Cylinder Benchmark}
+      \field{urlday}{28}
+      \field{urlmonth}{6}
+      \field{urlyear}{2025}
+      \field{urldateera}{ce}
+      \verb{file}
+      \verb /home/moschehaus/Zotero/storage/8F4PBA8D/dfg_benchmark1_re20.html
+      \endverb
+      \verb{urlraw}
+      \verb https://wwwold.mathematik.tu-dortmund.de/~featflow/en/benchmarks/cfdbenchmarking/flow/dfg_benchmark1_re20.html
+      \endverb
+      \verb{url}
+      \verb https://wwwold.mathematik.tu-dortmund.de/~featflow/en/benchmarks/cfdbenchmarking/flow/dfg_benchmark1_re20.html
+      \endverb
+    \endentry
+    \entry{FiredrakeUserManual}{manual}{}{}
+      \name{author}{27}{}{%
+        {{un=0,uniquepart=base,hash=527212622d1dd6dd37b853cb4f302c0c}{%
+           family={Ham},
+           familyi={H\bibinitperiod},
+           given={David\bibnamedelima A.},
+           giveni={D\bibinitperiod\bibinitdelim A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=197a3f208990907b0d3bbd943bb14dd1}{%
+           family={Kelly},
+           familyi={K\bibinitperiod},
+           given={Paul\bibnamedelimb H.\bibnamedelimi J.},
+           giveni={P\bibinitperiod\bibinitdelim H\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=c3d2dd208320fbff028a717299314776}{%
+           family={Mitchell},
+           familyi={M\bibinitperiod},
+           given={Lawrence},
+           giveni={L\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=af9e40197c51fff50c843b89d226bb25}{%
+           family={Cotter},
+           familyi={C\bibinitperiod},
+           given={Colin\bibnamedelima J.},
+           giveni={C\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=7625321e8da03277bb8564e520f06d77}{%
+           family={Kirby},
+           familyi={K\bibinitperiod},
+           given={Robert\bibnamedelima C.},
+           giveni={R\bibinitperiod\bibinitdelim C\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=3ee91977e17f073d2a6342b275694470}{%
+           family={Sagiyama},
+           familyi={S\bibinitperiod},
+           given={Koki},
+           giveni={K\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=da77b314217cab5b2265a67d430c37ab}{%
+           family={Bouziani},
+           familyi={B\bibinitperiod},
+           given={Nacime},
+           giveni={N\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=5ef7f9728384c3f48f88b5a3386d1ec7}{%
+           family={Vorderwuelbecke},
+           familyi={V\bibinitperiod},
+           given={Sophia},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=c8ae98e1e7710a4cf1c9ad33bf992efe}{%
+           family={Gregory},
+           familyi={G\bibinitperiod},
+           given={Thomas\bibnamedelima J.},
+           giveni={T\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=7446473e766b541aaa86a300df8c23ee}{%
+           family={Betteridge},
+           familyi={B\bibinitperiod},
+           given={Jack},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=2d7acb2b660db324c647076cf075c661}{%
+           family={Shapero},
+           familyi={S\bibinitperiod},
+           given={Daniel\bibnamedelima R.},
+           giveni={D\bibinitperiod\bibinitdelim R\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=1a9bdea4eed5821f9fc37ad601603b71}{%
+           family={Nixon-Hill},
+           familyi={N\bibinithyphendelim H\bibinitperiod},
+           given={Reuben\bibnamedelima W.},
+           giveni={R\bibinitperiod\bibinitdelim W\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=2360fc8a7aef0c2d3fc5212cc510bd26}{%
+           family={Ward},
+           familyi={W\bibinitperiod},
+           given={Connor\bibnamedelima J.},
+           giveni={C\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=9fd68b51f9e040836192b1133556ebb2}{%
+           family={Farrell},
+           familyi={F\bibinitperiod},
+           given={Patrick\bibnamedelima E.},
+           giveni={P\bibinitperiod\bibinitdelim E\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=a486df424d7913642bd57c95067b7fe8}{%
+           family={Brubeck},
+           familyi={B\bibinitperiod},
+           given={Pablo\bibnamedelima D.},
+           giveni={P\bibinitperiod\bibinitdelim D\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=361b454714d35a5722793d94e6dd3362}{%
+           family={Marsden},
+           familyi={M\bibinitperiod},
+           given={India},
+           giveni={I\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=3e904476977dfa48f38b3c7a4b39e918}{%
+           family={Gibson},
+           familyi={G\bibinitperiod},
+           given={Thomas\bibnamedelima H.},
+           giveni={T\bibinitperiod\bibinitdelim H\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=6e4fecd2dc57394852ef01deedb10d98}{%
+           family={Homolya},
+           familyi={H\bibinitperiod},
+           given={Miklós},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=ff395a76064c8fd2c5eb2cd7dd708da1}{%
+           family={Sun},
+           familyi={S\bibinitperiod},
+           given={Tianjiao},
+           giveni={T\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=256ed9727acdddfb741f53135a210acb}{%
+           family={McRae},
+           familyi={M\bibinitperiod},
+           given={Andrew\bibnamedelimb T.\bibnamedelimi T.},
+           giveni={A\bibinitperiod\bibinitdelim T\bibinitperiod\bibinitdelim T\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=363559e82de74384bced769c369723ed}{%
+           family={Luporini},
+           familyi={L\bibinitperiod},
+           given={Fabio},
+           giveni={F\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=95393c04f45e5a605ba1a20fee2b0d04}{%
+           family={Gregory},
+           familyi={G\bibinitperiod},
+           given={Alastair},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=118db22040057f5c18be05652e4cd362}{%
+           family={Lange},
+           familyi={L\bibinitperiod},
+           given={Michael},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=a819678c577b4d46e49d87ad8cffc1d9}{%
+           family={Funke},
+           familyi={F\bibinitperiod},
+           given={Simon\bibnamedelima W.},
+           giveni={S\bibinitperiod\bibinitdelim W\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=1185bdefc8e0af8558f6f4e14fa2e456}{%
+           family={Rathgeber},
+           familyi={R\bibinitperiod},
+           given={Florian},
+           giveni={F\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=9f1ae8b820edd56f3b7f5a737d599511}{%
+           family={Bercea},
+           familyi={B\bibinitperiod},
+           given={Gheorghe-Teodor},
+           giveni={G\bibinithyphendelim T\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=84fdb82a86e0de090b77e79b895142fd}{%
+           family={Markall},
+           familyi={M\bibinitperiod},
+           given={Graham\bibnamedelima R.},
+           giveni={G\bibinitperiod\bibinitdelim R\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Imperial College London and University of Oxford and Baylor University and University of Washington}%
+      }
+      \strng{namehash}{fc41e1ea62585cdee1cc666ae40f448b}
+      \strng{fullhash}{e078c21cfd1e59430f82ee360b285556}
+      \strng{fullhashraw}{e078c21cfd1e59430f82ee360b285556}
+      \strng{bibnamehash}{fc41e1ea62585cdee1cc666ae40f448b}
+      \strng{authorbibnamehash}{fc41e1ea62585cdee1cc666ae40f448b}
+      \strng{authornamehash}{fc41e1ea62585cdee1cc666ae40f448b}
+      \strng{authorfullhash}{e078c21cfd1e59430f82ee360b285556}
+      \strng{authorfullhashraw}{e078c21cfd1e59430f82ee360b285556}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{First edition}
+      \field{month}{5}
+      \field{title}{Firedrake User Manual}
+      \field{type}{manual}
+      \field{year}{2023}
+      \field{dateera}{ce}
+      \verb{doi}
+      \verb 10.25561/104839
+      \endverb
+    \endentry
+    \entry{kinclGloballyTimereversibleFluid2023}{article}{}{}
+      \name{author}{2}{}{%
+        {{un=2,uniquepart=given,hash=bcc81e7811d4e1a45cabb42e1f2fb714}{%
+           family={Kincl},
+           familyi={K\bibinitperiod},
+           given={Ondrej},
+           giveni={O\bibinitperiod},
+           givenun=2}}%
+        {{un=0,uniquepart=base,hash=8e46647d0b7c7a8eb5d11e8d2bf5283b}{%
+           family={Pavelka},
+           familyi={P\bibinitperiod},
+           given={Michal},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{0be2d21be94ed739e9f759569f8d2af7}
+      \strng{fullhash}{0be2d21be94ed739e9f759569f8d2af7}
+      \strng{fullhashraw}{0be2d21be94ed739e9f759569f8d2af7}
+      \strng{bibnamehash}{0be2d21be94ed739e9f759569f8d2af7}
+      \strng{authorbibnamehash}{0be2d21be94ed739e9f759569f8d2af7}
+      \strng{authornamehash}{0be2d21be94ed739e9f759569f8d2af7}
+      \strng{authorfullhash}{0be2d21be94ed739e9f759569f8d2af7}
+      \strng{authorfullhashraw}{0be2d21be94ed739e9f759569f8d2af7}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{This paper describes an energy-preserving and globally time-reversible code for weakly compressible smoothed particle hydrodynamics (SPH). We do not add any additional dynamics to the Monaghan's original SPH scheme at the level of ordinary differential equation, but we show how to discretize the equations by using a corrected expression for density and by invoking a symplectic integrator. Moreover, to achieve the global-in-time reversibility, we have to correct the initial state, implement a conservative fluid-wall interaction, and use the fixed-point arithmetic. Although the numerical scheme is reversible globally in time (solvable backwards in time while recovering the initial conditions), we observe thermalization of the particle velocities and growth of the Boltzmann entropy. In other words, when we do not see all the possible details, as in the Boltzmann entropy, which depends only on the one-particle distribution function, we observe the emergence of the second law of thermodynamics (irreversible behavior) from purely reversible dynamics.}
+      \field{eprintclass}{math}
+      \field{eprinttype}{arXiv}
+      \field{issn}{00104655}
+      \field{journaltitle}{Computer Physics Communications}
+      \field{month}{3}
+      \field{title}{Globally Time-Reversible Fluid Simulations with Smoothed Particle Hydrodynamics}
+      \field{urlday}{28}
+      \field{urlmonth}{6}
+      \field{urlyear}{2025}
+      \field{volume}{284}
+      \field{year}{2023}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{108593}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1016/j.cpc.2022.108593
+      \endverb
+      \verb{eprint}
+      \verb 2204.08884
+      \endverb
+      \verb{file}
+      \verb /home/moschehaus/Zotero/storage/CW3ZKAAP/Kincl and Pavelka - 2023 - Globally time-reversible fluid simulations with smoothed particle hydrodynamics.pdf;/home/moschehaus/Zotero/storage/X98SNTX5/2204.html
+      \endverb
+      \verb{urlraw}
+      \verb http://arxiv.org/abs/2204.08884
+      \endverb
+      \verb{url}
+      \verb http://arxiv.org/abs/2204.08884
+      \endverb
+      \keyw{Computer Science - Numerical Analysis,Mathematics - Numerical Analysis,Mathematics - Symplectic Geometry,Physics - Fluid Dynamics}
+    \endentry
+    \entry{kinclUnifiedDescriptionFluids2023}{article}{}{}
+      \name{author}{4}{ul=2}{%
+        {{un=2,uniquepart=given,hash=b5e237e94cd37f13858f40a5fb688d57}{%
+           family={Kincl},
+           familyi={K\bibinitperiod},
+           given={Ondřej},
+           giveni={O\bibinitperiod},
+           givenun=2}}%
+        {{un=0,uniquepart=base,hash=57d97cbb8a2b20f0f0097cede33ad946}{%
+           family={Peshkov},
+           familyi={P\bibinitperiod},
+           given={Ilya},
+           giveni={I\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=8e46647d0b7c7a8eb5d11e8d2bf5283b}{%
+           family={Pavelka},
+           familyi={P\bibinitperiod},
+           given={Michal},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=57619fa212cae84cfd5146d66eecffe4}{%
+           family={Klika},
+           familyi={K\bibinitperiod},
+           given={Václav},
+           giveni={V\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{45d98e610cf26481a9d7957c5885bafb}
+      \strng{fullhash}{60652ad1756da5998ce29a757facc8e0}
+      \strng{fullhashraw}{60652ad1756da5998ce29a757facc8e0}
+      \strng{bibnamehash}{45d98e610cf26481a9d7957c5885bafb}
+      \strng{authorbibnamehash}{45d98e610cf26481a9d7957c5885bafb}
+      \strng{authornamehash}{45d98e610cf26481a9d7957c5885bafb}
+      \strng{authorfullhash}{60652ad1756da5998ce29a757facc8e0}
+      \strng{authorfullhashraw}{60652ad1756da5998ce29a757facc8e0}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Smoothed Particle Hydrodynamics (SPH) methods are advantageous in simulations of fluids in domains with free boundary. Special SPH methods have also been developed to simulate solids. However, there are situations where the matter behaves partly as a fluid and partly as a solid, for instance, the solidification front in 3D printing, or any system involving both fluid and solid phases. We develop an SPH-like method that is suitable for both fluids and solids at the same time. Instead of the typical discretization of hydrodynamics, we discretize the Symmetric Hyperbolic Thermodynamically Compatible equations~(SHTC), which describe both fluids, elastic solids, and visco-elasto-plastic solids within a single framework. The resulting SHTC-SPH method is then tested on various benchmarks from the hydrodynamics and dynamics of solids and shows remarkable agreement with the data.}
+      \field{day}{15}
+      \field{issn}{0096-3003}
+      \field{journaltitle}{Applied Mathematics and Computation}
+      \field{month}{2}
+      \field{title}{Unified Description of Fluids and Solids in {{Smoothed Particle Hydrodynamics}}}
+      \field{urlday}{28}
+      \field{urlmonth}{6}
+      \field{urlyear}{2025}
+      \field{volume}{439}
+      \field{year}{2023}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{127579}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1016/j.amc.2022.127579
+      \endverb
+      \verb{file}
+      \verb /home/moschehaus/Zotero/storage/XV59Q58S/Kincl et al. - 2023 - Unified description of fluids and solids in Smoothed Particle Hydrodynamics.pdf;/home/moschehaus/Zotero/storage/U9BGNZEZ/S0096300322006531.html
+      \endverb
+      \verb{urlraw}
+      \verb https://www.sciencedirect.com/science/article/pii/S0096300322006531
+      \endverb
+      \verb{url}
+      \verb https://www.sciencedirect.com/science/article/pii/S0096300322006531
+      \endverb
+      \keyw{Energy-conservation,Fluid dynamics,SHTC,Solid mechanics,SPH,Tensile instability}
+    \endentry
+    \entry{kinclSimulationSuperfluidFountain2023}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=2,uniquepart=given,hash=b5e237e94cd37f13858f40a5fb688d57}{%
+           family={Kincl},
+           familyi={K\bibinitperiod},
+           given={Ondřej},
+           giveni={O\bibinitperiod},
+           givenun=2}}%
+        {{un=0,uniquepart=base,hash=0b513c66c0151ad25cb7ab54c63d5f36}{%
+           family={Schmoranzer},
+           familyi={S\bibinitperiod},
+           given={David},
+           giveni={D\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=8e46647d0b7c7a8eb5d11e8d2bf5283b}{%
+           family={Pavelka},
+           familyi={P\bibinitperiod},
+           given={Michal},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{50f1ac117e53fe9903a044cf1448412e}
+      \strng{fullhash}{50f1ac117e53fe9903a044cf1448412e}
+      \strng{fullhashraw}{50f1ac117e53fe9903a044cf1448412e}
+      \strng{bibnamehash}{50f1ac117e53fe9903a044cf1448412e}
+      \strng{authorbibnamehash}{50f1ac117e53fe9903a044cf1448412e}
+      \strng{authornamehash}{50f1ac117e53fe9903a044cf1448412e}
+      \strng{authorfullhash}{50f1ac117e53fe9903a044cf1448412e}
+      \strng{authorfullhashraw}{50f1ac117e53fe9903a044cf1448412e}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{This paper investigates the applicability of smoothed particle hydrodynamics in simulations of superfluid helium-4. We devise a new approach based on Hamiltonian mechanics suitable for simulating thermally driven and weakly compressible flows with free surfaces. The method is then tested in three cases, including a simulation of the fountain effect. We obtain remarkable agreement with referential and theoretical results. The simulations provide new physical insight, such as the pressure and temperature fields in a vessel experiencing the fountain effect.}
+      \field{day}{25}
+      \field{issn}{1070-6631}
+      \field{journaltitle}{Physics of Fluids}
+      \field{month}{4}
+      \field{number}{4}
+      \field{title}{Simulation of Superfluid Fountain Effect Using Smoothed Particle Hydrodynamics}
+      \field{urlday}{28}
+      \field{urlmonth}{6}
+      \field{urlyear}{2025}
+      \field{volume}{35}
+      \field{year}{2023}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{047124}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1063/5.0145864
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.1063/5.0145864
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1063/5.0145864
+      \endverb
+    \endentry
+    \entry{vacondioGrandChallengesSmoothed2021}{article}{}{}
+      \name{author}{10}{}{%
+        {{un=0,uniquepart=base,hash=348eba3c752d0b80f3b4158267e5691e}{%
+           family={Vacondio},
+           familyi={V\bibinitperiod},
+           given={Renato},
+           giveni={R\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=d20fe09d9f48dbf5cb0f059ac2f37337}{%
+           family={Altomare},
+           familyi={A\bibinitperiod},
+           given={Corrado},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=e64e5532bb45ae21b852ddaea85d549c}{%
+           family={De\bibnamedelima Leffe},
+           familyi={D\bibinitperiod\bibinitdelim L\bibinitperiod},
+           given={Matthieu},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=9be6af658c94174fe477db4bf590768a}{%
+           family={Hu},
+           familyi={H\bibinitperiod},
+           given={Xiangyu},
+           giveni={X\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=53067c664cf88ed0640e47179311273e}{%
+           family={Le\bibnamedelima Touzé},
+           familyi={L\bibinitperiod\bibinitdelim T\bibinitperiod},
+           given={David},
+           giveni={D\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=bb9d5c9f5f0adbe307e77343bce5eaa8}{%
+           family={Lind},
+           familyi={L\bibinitperiod},
+           given={Steven},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=dba616f27979e02b8a980a21dca83001}{%
+           family={Marongiu},
+           familyi={M\bibinitperiod},
+           given={Jean-Christophe},
+           giveni={J\bibinithyphendelim C\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=d212092d16dbf0d5565ee6e34fd6cfe3}{%
+           family={Marrone},
+           familyi={M\bibinitperiod},
+           given={Salvatore},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=40eeca794fdba5558b0d815a74535f56}{%
+           family={Rogers},
+           familyi={R\bibinitperiod},
+           given={Benedict\bibnamedelima D.},
+           giveni={B\bibinitperiod\bibinitdelim D\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=c5d354edab07eb6ae7449545daf26591}{%
+           family={Souto-Iglesias},
+           familyi={S\bibinithyphendelim I\bibinitperiod},
+           given={Antonio},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{81c164ee3d2d9ec3e93e519bd01b7ec2}
+      \strng{fullhash}{5599530d0863f967ebfc15b67916c18d}
+      \strng{fullhashraw}{5599530d0863f967ebfc15b67916c18d}
+      \strng{bibnamehash}{81c164ee3d2d9ec3e93e519bd01b7ec2}
+      \strng{authorbibnamehash}{81c164ee3d2d9ec3e93e519bd01b7ec2}
+      \strng{authornamehash}{81c164ee3d2d9ec3e93e519bd01b7ec2}
+      \strng{authorfullhash}{5599530d0863f967ebfc15b67916c18d}
+      \strng{authorfullhashraw}{5599530d0863f967ebfc15b67916c18d}
+      \field{sortinit}{V}
+      \field{sortinithash}{afb52128e5b4dc4b843768c0113d673b}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{This paper presents a brief review of grand challenges of Smoothed Particle Hydrodynamics (SPH) method. As a meshless method, SPH can simulate a large range of applications from astrophysics to free-surface flows, to complex mixing problems in industry and has had notable successes. As a young computational method, the SPH method still requires development to address important elements which prevent more widespread use. This effort has been led by members of the SPH rEsearch and engineeRing International Community (SPHERIC) who have identified SPH Grand Challenges. The SPHERIC SPH Grand Challenges (GCs) have been grouped into 5 categories: (GC1) convergence, consistency and stability, (GC2) boundary conditions, (GC3) adaptivity, (GC4) coupling to other models, and (GC5) applicability to industry. The SPH Grand Challenges have been formulated to focus the attention and activities of researchers, developers, and users around the world. The status of each SPH Grand Challenge is presented in this paper with a discussion on the areas for future development.}
+      \field{day}{1}
+      \field{issn}{2196-4386}
+      \field{journaltitle}{Comp. Part. Mech.}
+      \field{langid}{english}
+      \field{month}{5}
+      \field{number}{3}
+      \field{title}{Grand Challenges for {{Smoothed Particle Hydrodynamics}} Numerical Schemes}
+      \field{urlday}{28}
+      \field{urlmonth}{6}
+      \field{urlyear}{2025}
+      \field{volume}{8}
+      \field{year}{2021}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{575\bibrangedash 588}
+      \range{pages}{14}
+      \verb{doi}
+      \verb 10.1007/s40571-020-00354-1
+      \endverb
+      \verb{file}
+      \verb /home/moschehaus/Zotero/storage/KMQTKNGI/Vacondio et al. - 2021 - Grand challenges for Smoothed Particle Hydrodynamics numerical schemes.pdf
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.1007/s40571-020-00354-1
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1007/s40571-020-00354-1
+      \endverb
+      \keyw{Complexity,Computational Complexity,Fluid Mechanics,Fluidics,Global South Methods and Theory,Grand challenges,Lagrangian,Meshless,Navier–Stokes equations,Numerical Simulation,Smoothed Particle Hydrodynamics,SPH}
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

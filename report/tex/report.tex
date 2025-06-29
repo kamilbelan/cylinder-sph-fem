@@ -1,0 +1,289 @@
+\documentclass[11pt]{scrartcl} % or article
+% Uncomment this for two-column layout:
+%\documentclass[11pt,twocolumn]{scrartcl}
+
+% ---------- Encoding & Language ----------
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+
+% ---------- Typography ----------
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{parskip}
+
+% ---------- Math & Symbols ----------
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage[bbgreekl]{mathbbol}
+\usepackage{MnSymbol}
+\usepackage{eurosym}
+\usepackage{gensymb}
+\usepackage{physics}
+\usepackage{bm}
+\usepackage{tensor}
+
+% ---------- Graphics ----------
+\usepackage{graphicx}
+\usepackage{subfig}
+\usepackage{tikz}
+\usetikzlibrary{intersections,calc}
+
+% ---------- Layout & Page Style ----------
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\thepage}
+\lhead{SPH vs. FEM}
+\setlength{\headheight}{14pt}
+
+% ---------- Lists ----------
+\usepackage{enumitem}
+
+% ---------- Colors & Hyperlinks ----------
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{
+	colorlinks=true,
+	linkcolor=blue,
+	urlcolor=blue,
+	citecolor=blue,
+	pdftitle={Report},
+	pdfauthor={Kamil Belán}
+}
+
+% ---------- Bibliography ----------
+\usepackage[backend=biber, style=authoryear, natbib=true]{biblatex}
+\addbibresource{references_report.bib}
+
+% ---------- Utilities ----------
+\usepackage{comment}
+\usepackage{placeins}
+\usepackage{tcolorbox}
+
+% ---------- Customization Switch ----------
+% Comment this out to use the short version:
+\newif\iffullversion
+%\fullversiontrue
+
+\include{macros}
+\begin{document}
+
+\iffullversion
+% ======= Title Page =======
+	\begin{titlepage}
+		\centering
+		\vspace*{3cm}
+
+		{\scshape\LARGE Charles University\par}
+		\vspace{0.5cm}
+		{\scshape Faculty of Mathematics and Physics\par}
+		\vspace{1.5cm}
+
+		{\huge\bfseries Smoothed Particle Hydrodynamics versus Finite Element Method\par}
+		\vspace{0.5cm}
+		{\Large\itshape A benchmark comparison\par}
+
+		\vspace{2.5cm}
+
+		{\large Kamil Belán\par}
+		\vspace{0.3cm}
+		{\large Academic Year 2024/2025\par}
+		\vspace{0.2cm}
+		{\large \today\par}
+
+		\vfill
+	\end{titlepage}
+
+	\tableofcontents
+	\newpage
+
+\else
+% ======= Minimal Heading =======
+	\vspace*{0.5cm}
+	\begin{center}
+		{\Large\bfseries Smoothed Particle Hydrodynamics versus Finite Element Method\par}
+		{\itshape A benchmark comparison\par}
+		\vspace{0.2cm}
+		{\small Kamil Belán \quad--\quad \today\par}
+	\end{center}
+	\vspace{1cm}
+
+\fi
+
+% ========== Main Content ==========
+\section{Introduction}
+\label{sec:intro}
+
+The goal of this project is to provide a single-case comparison between two numerical methods: \textit{Smoothed Particle Hydrodynamics (SPH)} and the \textit{Finite Element Method (FEM)}. While both of these are used in fluid dynamics, their properties differ greatly:
+
+\begin{minipage}[t]{0.48\textwidth}
+	\underline{Smoothed Particle Hydrodynamics}
+	\begin{itemize}[leftmargin=1.2em]
+		\item a lagrangian method: no mesh required, 
+		\item no major differences in implementation between parabolic \& hyperbolic problems,
+		\item both Neumann and Dirichlet boundary conditions are cumbersome to implement \cite{vacondioGrandChallengesSmoothed2021}, (but free surface or do-nothing are simple),
+		\item limited software packages options,
+		\item used mainly in academy, not (yet) applicable to industrial uses.
+	\end{itemize}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+	\underline{Finite Element Method}
+	\begin{itemize}[leftmargin=1.2em]
+		\item computational domain has to be discretized (triangulization),
+		\item standard FEM has troubles with hyperbolic equations, more involved techniques have to be used
+		\item straightforward implementation of boundary conditions,
+		\item a plenty of (free and open source) software packages
+		\item heavily used in engineering and industrial applications.
+	\end{itemize}
+\end{minipage}
+
+In our numerical experiments, the Smoothed Particle Hydrodynamics method has been implemented with the aid of the \texttt{SmoothedParticles.jl} package (\cite{kinclGloballyTimereversibleFluid2023}, \cite{kinclUnifiedDescriptionFluids2023}, \cite{kinclSimulationSuperfluidFountain2023}) written in the Julia programming language, whereas the Finite Element Method is implemented in the Firedrake project library (\cite{FiredrakeUserManual}) written in Python.
+
+It should be noted this comparison is \textit{not really fair} - \texttt{SmoothedParticles.jl} has been written by a single PhD student throughout a year and is not being developed any further; on the contrary, Firedrake is actively being developed for about 10 years by a team of experts in the field.
+
+\section{Problem description}
+\label{sec:setting}
+
+The two methods are compared by running the "flow around a cylinder benchmark" in two dimensions with the Reynolds number $\, \text{Re} \, = 20,$ as proposed in \cite{schaferBenchmarkComputationsLaminar1996}. Let us briefly investigate the setting of the problem (it can be found at \cite{featflowDFGFlowCylinder}).
+
+\subsection{Governing equations}
+\label{sec:equations}
+The task is to simulate a stationary flow of a viscous incompressible Newtonian fluid in a two dimensional channel geometry with a round (cylindrical) obstacle. The governing equations are
+
+\begin{align}
+	\label{eq:navier_stokes}
+	- \nu \laplace \vb{u} + \qty(\vb{u} \vdot \grad)\vb{u} + \grad p &= 0, \, \text{in} \,\Omega,\\
+	\divergence{\vb{u}} &= 0, \, \text{in} \, \Omega,
+\end{align}
+where $\vb{u} = \qty(u_1, u_2)$ is the velocity field, $\nu$ is the kinematic viscosity and $p$ is the pressure. The properties of the fluid read as
+
+\begin{align}
+	\label{eq:properties}
+	\rho &= 1.0,\\
+	\nu &= 0.001,
+\end{align}
+and the domain $\Omega$ is given as $\Omega = [0,2.2] \times [0,0.41] \setminus \text{B}_r\qty(\qty(0.2, 0.2)),$ where $\text{B}_r\qty(\qty(0.2,0.2)) \subset \R^2$ is a (closed) ball centered at $\qty(0.2, 0.2)$ with the radius $r$, which is taken to be $r = 0.05.$
+
+\begin{figure}[h]
+	\label{fig:geometry}
+	\begin{center}
+		\includegraphics[width=0.8\textwidth]{problem_geometry.pdf}
+		\caption{Geometry of the problem (taken from \cite{featflowDFGFlowCylinder})}
+	\end{center}
+\end{figure}
+
+To solve the problem, boundary conditions have to be provided. Denote 
+\begin{align*}
+	\Gamma_1 &= [0,2.2] \times \qty{0},\\
+	\Gamma_2 &= [0,2.2] \times \qty{0.41}, \\
+	\Gamma_3 &= \qty{0} \times [0,0.41],\\
+	\Gamma_4 &= \qty{2.2} \times [0,0.41]
+\end{align*}
+as the lower, upper, left and boundary wall. Denote also $S = \partial B_r\qty(\qty(0.2, 0.2))$ as the surface of the cylinder.
+
+No-slip boundary conditions for the velocity are prescribed on $\Gamma_1, \Gamma_2, S$ meaning
+\begin{equation}
+	\label{eq:bc1}
+	\vb{u} = \vb{0}, \, \text{on} \, \Gamma_1 \cup \Gamma_2 \cup S,
+\end{equation}
+whereas a parbolic inflow profile is prescribed on the left bounday wall $\Gamma_3$
+\begin{equation}
+	\label{eq:bc2}
+	\vb{u}\qty(0,y) = \qty(\frac{4 U y\qty(0.41 - y)}{0.41^{2}},0), \, \text{on} \,\Gamma_3,
+\end{equation}
+with $U = 0.3$ being the (maximum) inflow velocity. Finally, on the right boundary wall $\Gamma_4$ (\textit{i.e.}, at the outflow) a do-nothing boundary condition is prescribed
+\begin{equation}
+	\label{eq:bc3}
+	\nu \pdv{\vb{u}}{\vb{n}} = p \vb{n}, \, \text{on} \, \Gamma_4,
+\end{equation}
+where $\vb{n}=\qty(n_1, n_2, 0)$ is the unit outer normal vector to $\Gamma_4.$
+
+With these parameters, the mean velocity becomes
+\begin{equation}
+	\label{eq:mean_vel}
+	U_{\, \text{mean} \,} = \frac{2}{3} U = 0.2,
+\end{equation}
+the characteristic length is 
+\begin{equation}
+	\label{eq:char_length}
+	L = 2 \cdot r = 0.1,
+\end{equation}
+and the resulting Reynolds number is
+\begin{equation}
+	\label{eq:reynolds}
+	\, \text{Re} \, = \frac{U_{\, \text{mean} \,}L}{\nu} = 20.
+\end{equation}
+
+\subsection{Evaluation}
+\label{sec:evaluation}
+
+In fact not the velocity field $\vb{u}$, which we are solving \ref{eq:navier_stokes} for, is of our interest in this benchmark. The quantites we are interested in are the drag and lift forces $F_D, F_L$
+
+\begin{equation*}
+	\qty(F_D,F_L) = \int_{S}\bbsigma \vb{n}\dd{S},
+\end{equation*}
+where $\bbsigma = - p \tensorq{I} + 2 \nu \symvgrad$ is the stress tensor and $\vb{n}$ is the outer unit normal to the circle $S$. Realize the forces can also be calculated as
+
+\begin{align}
+	\label{eq:forces}
+	F_D &= \int_{S}\qty(\nu \pdv{u_{t_1}}{\vb{n}}n_2 - p n_1)\dd{S}, \\
+	F_l &= - \int_{S}\qty(\nu \pdv{u_{t_2}}{\vb{n}}n_1 + p n_2)\dd{S},
+\end{align}
+where $u_{t_1} = \vb{u} \vdot \vb{t}_1, u_{t_2} = \vb{u} \vdot \vb{t}_2$ are projections of the velocity field $\vb{u}$ in the directions $\vb{t}_1 = \qty(n_2, -n_1, 0), \vb{t}_2 = \qty(0,0,1)$ tangential to the cylinder surface.
+
+From \ref{eq:forces} one can calculate the dimensionless \textit{drag} and \textit{lift coefficients} $C_D$ and $C_L$ as
+\begin{align}
+	\label{eq:coefficients}
+	C_D &= \frac{2}{U_{\, \text{mean} \,}^{2} L}F_D,\\
+	C_L &= \frac{2}{U_{\, \text{mean} \,}^{2} L}F_L.
+\end{align}
+
+Our calculated values of the coefficients $C_D, C_L$ will then be compared to the reference values measured by high order spectral methods in \cite{nabhHighOrderMethods1998}
+
+\begin{align}
+	\label{eq:ref_coeff}
+	C_D^{\text{ref}} &= 5.57953523384, \\
+	C_L^{\text{ref}} &= 0.010618948146.
+\end{align}
+
+\section{Methodology}
+\label{sec:methodology}
+
+The methodology of our comparison is straightforward: we run a series of numerical experiments with different parameters of the simulation and compare the results. 
+In concrete words, let us choose a dimensionless parameter that will represent the "fineness" of the simulation. Our choice is 
+\[
+	r = \frac{h}{d_{\, \text{cyl} \,}} = \frac{h}{2 r},
+\]
+where $d_{\, \text{cyl} \,} = 2 r$ is the diameter of the cylinder, so $d_{\, \text{cyl} \,}= 2r = 2 \cdot 0.05 = 0.01,$ and $h$ is
+\begin{itemize}
+	\item the size of the mesh in the case of FEM,
+	\item the size of the particle in the case of SPH \footnote{In the used code, the size of a particle is denoted as $\dd{r}.$}
+\end{itemize}
+
+For the chosen values of $r$, the simulation is conducted by both of the methods and the following quantites are exported:
+
+\begin{itemize}
+	\item the relative errors $\varepsilon_D, \varepsilon_L$ of the drag and lift coefficents, computed as
+		\[
+			\varepsilon_D = \frac{\abs{C_D - C_D^{\text{ref}}}}{C_D^{\text{ref}}},
+		\]
+		and similarly for $\varepsilon_L,$
+	\item the number $N$, denoting the number of degrees of freedom in the case of FEM or the number of particles in the case of SPH, needed to obtain the accuracy $\varepsilon_D, \varepsilon_L,$
+	\item the CPU time needed to obtain the accuracy $\varepsilon_D, \varepsilon_L.$
+\end{itemize}
+
+\section{Results}
+\label{sec:results}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+% ---------- Bibliography ----------
+\FloatBarrier
+\newpage
+\printbibliography
+\fi
+
+\end{document}
+
