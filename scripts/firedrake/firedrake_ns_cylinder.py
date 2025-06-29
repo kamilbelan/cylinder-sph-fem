@@ -6,6 +6,8 @@ from firedrake import *
 import netgen
 from netgen.geom2d import SplineGeometry, CSG2d, Circle, Rectangle
 import numpy as np
+import time
+import csv
 
 from mpi4py import MPI
 print(f"Running Firedrake on {MPI.COMM_WORLD.Get_size()} MPI ranks.")
@@ -39,7 +41,7 @@ def make_mesh(h=0.1, degree=2):
     # h - desired uniform mesh size
     # degree - desired polynomila degree approximation for the boundary
     #
-    
+
     labels = {}
     ngmesh = netgen.libngpy._meshing.Mesh(2)
 
@@ -57,7 +59,7 @@ def make_mesh(h=0.1, degree=2):
     mesh_tmp = Mesh(ngmesh,comm=COMM_WORLD)
     mesh = Mesh(mesh_tmp.curve_field(degree))
     labels = COMM_WORLD.bcast(labels, root=0)
-    
+
     print(f'MESH: {labels=}')
     print(f'{mesh.exterior_facets.unique_markers=}')
     #VTKFile("output/bench_mesh.pvd").write(mesh)
@@ -75,12 +77,12 @@ def solve_bench(mesh, labels, degree=1):
     (v_, p_) = split(w_)
 
     x, y = SpatialCoordinate(mesh)
-    
+
     # No-slip boundary condition for velocity on walls and cylinder
     noslip = Constant((0, 0))
     bcv_walls = DirichletBC(W.sub(0), noslip, labels["wall"])
     bcv_cylinder = DirichletBC(W.sub(0), noslip, labels["circle"])
-    
+
     # Inflow boundary condition for velocity
     U=0.3
     Width=0.41
@@ -123,19 +125,44 @@ def solve_bench(mesh, labels, degree=1):
     lift = sum(L)
     err_drag, err_lift = np.abs(drag - ref_drag)/ref_drag, np.abs(lift-ref_lift)/ref_lift
     print(f"{drag=:e}    {lift=:e}   {err_drag=:e}  {err_lift=:e}")
-    return(v,p)
+    DOF = W.dim()
+    return(r,DOF,drag,lift,err_drag,err_lift)
 
 
 ##################################################################
 
 # file for paraview
-viz_file=VTKFile("output/bench_flow.pvd", adaptive=True)
+#viz_file=VTKFile("output/bench_flow.pvd", adaptive=True)
 
 # polynomial degree
-k=4
+k=2
 
 # loop over mesh sizes
-for h in [0.1, 0.01] :
-    mesh, labels = make_mesh(h=h, degree=k)
-    v,p = solve_bench(mesh, labels, degree=k)
-    viz_file.write(v,p)
+rs=[0.079, 0.063, 0.052, 0.045, 0.039, 0.031, 0.026]
+results = []
+
+for r in rs:
+    mesh, labels = make_mesh(h=r * 2.0 * 0.05, degree=k)
+
+    start = time.time()
+    r,DOF,drag, lift, err_drag, err_lift, = solve_bench(mesh, labels, degree=k)
+    cpu_time = time.time() - start
+
+    results.append({
+        "r": r,
+        "DOF": DOF,
+        "cpu_time": cpu_time,
+        "drag": drag,
+        "lift": lift,
+        "err_drag": err_drag,
+        "err_lift": err_lift,
+    })
+
+with open("sph_firedrake_results.csv", "w", newline="") as csvfile:
+    fieldnames = ["r", "DOF", "cpu_time", "drag", "lift", "err_drag", "err_lift"]
+    writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
+
+    writer.writeheader()
+    for row in results:
+        writer.writerow(row)
+#viz_file.write(v,p)

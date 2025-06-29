@@ -1,11 +1,11 @@
 #!/bin/bash -l
-#SBATCH --job-name=cylinder_sph_job
-#SBATCH --output=cylinder_sph.%j.out
-#SBATCH --error=cylinder_sph.%j.err
+#SBATCH --job-name=cylinder_classical_sph_job
+#SBATCH --output=cylinder_classical_sph.%j.out
+#SBATCH --error=cylinder_classical_sph.%j.err
 
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=20
-#SBATCH --time=2:00:00
+#SBATCH --cpus-per-task=16
+#SBATCH --time=3:00:00
 #SBATCH --partition=express3
 
 #SBATCH --mail-type=ALL
@@ -23,7 +23,7 @@ echo "Julia binary: $(which julia)"
 
 # cd /path/to/your/julia/project
 
-julia -t $JULIA_NUM_THREADS job.jl
+julia -t $JULIA_NUM_THREADS job_classical.jl
 
 echo "=== JOB END $(date) ==="
 

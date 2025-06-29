@@ -1,0 +1,112 @@
+=== JOB START Sun Jun 29 15:16:19 UTC 2025 on r42 ===
+PETSc.Sys.getVersionInfo()={'major': 3, 'minor': 20, 'subminor': 5, 'release': False, 'date': '2024-03-22 13:06:44 +0000', 'authorinfo': ('The PETSc Team', 'petsc-maint@mcs.anl.gov', 'https://petsc.org/')}
+MESH: labels={'circle': [5, 6, 7, 8], 'wall': [1, 3], 'inflow': [4], 'outflow': [2]}
+mesh.exterior_facets.unique_markers=array([1, 2, 3, 4, 5, 6, 7, 8], dtype=int32)
+Degrees of freedom: 148270 [131640, 16630]
+  0 SNES Function norm 1.293976591826e-02
+  1 SNES Function norm 1.257444460187e-03
+  2 SNES Function norm 1.982867151416e-04
+  3 SNES Function norm 9.283988672934e-06
+  4 SNES Function norm 3.321169058902e-08
+  5 SNES Function norm 3.604569031392e-13
+Nonlinear firedrake_0_ solve converged due to CONVERGED_FNORM_ABS iterations 5
+drag=5.572690e+00    lift=1.062338e-02   err_drag=1.226836e-03  err_lift=4.173064e-04
+MESH: labels={'circle': [5, 6, 7, 8], 'wall': [1, 3], 'inflow': [4], 'outflow': [2]}
+mesh.exterior_facets.unique_markers=array([1, 2, 3, 4, 5, 6, 7, 8], dtype=int32)
+Degrees of freedom: 231402 [205496, 25906]
+  0 SNES Function norm 1.254979492058e-02
+  1 SNES Function norm 1.105816397165e-03
+  2 SNES Function norm 1.614311723536e-04
+  3 SNES Function norm 7.536850574070e-06
+  4 SNES Function norm 2.733122533467e-08
+  5 SNES Function norm 2.947645528625e-13
+Nonlinear firedrake_1_ solve converged due to CONVERGED_FNORM_ABS iterations 5
+drag=5.575973e+00    lift=1.064517e-02   err_drag=6.383874e-04  err_lift=2.469580e-03
+MESH: labels={'circle': [5, 6, 7, 8], 'wall': [1, 3], 'inflow': [4], 'outflow': [2]}
+mesh.exterior_facets.unique_markers=array([1, 2, 3, 4, 5, 6, 7, 8], dtype=int32)
+Degrees of freedom: 340394 [302336, 38058]
+  0 SNES Function norm 1.242062583877e-02
+  1 SNES Function norm 9.890440561280e-04
+  2 SNES Function norm 1.344761384043e-04
+  3 SNES Function norm 6.243462135958e-06
+  4 SNES Function norm 2.237085760368e-08
+  5 SNES Function norm 2.454390367684e-13
+Nonlinear firedrake_2_ solve converged due to CONVERGED_FNORM_ABS iterations 5
+drag=5.577545e+00    lift=1.065011e-02   err_drag=3.567231e-04  err_lift=2.934911e-03
+MESH: labels={'circle': [5, 6, 7, 8], 'wall': [1, 3], 'inflow': [4], 'outflow': [2]}
+mesh.exterior_facets.unique_markers=array([1, 2, 3, 4, 5, 6, 7, 8], dtype=int32)
+Degrees of freedom: 453079 [402464, 50615]
+  0 SNES Function norm 1.250231549579e-02
+  1 SNES Function norm 9.135081409085e-04
+  2 SNES Function norm 1.169754280989e-04
+  3 SNES Function norm 5.419906178013e-06
+  4 SNES Function norm 1.974635103974e-08
+  5 SNES Function norm 2.143388715094e-13
+Nonlinear firedrake_3_ solve converged due to CONVERGED_FNORM_ABS iterations 5
+drag=5.578215e+00    lift=1.062975e-02   err_drag=2.365568e-04  err_lift=1.017577e-03
+MESH: labels={'circle': [5, 6, 7, 8], 'wall': [1, 3], 'inflow': [4], 'outflow': [2]}
+mesh.exterior_facets.unique_markers=array([1, 2, 3, 4, 5, 6, 7, 8], dtype=int32)
+Degrees of freedom: 602450 [535196, 67254]
+  0 SNES Function norm 1.268638160733e-02
+  1 SNES Function norm 8.423994201290e-04
+  2 SNES Function norm 1.008665143092e-04
+  3 SNES Function norm 4.697536279108e-06
+  4 SNES Function norm 1.678839313488e-08
+  5 SNES Function norm 1.836243511938e-13
+Nonlinear firedrake_4_ solve converged due to CONVERGED_FNORM_ABS iterations 5
+drag=5.578640e+00    lift=1.061834e-02   err_drag=1.604879e-04  err_lift=5.760938e-05
+MESH: labels={'circle': [5, 6, 7, 8], 'wall': [1, 3], 'inflow': [4], 'outflow': [2]}
+mesh.exterior_facets.unique_markers=array([1, 2, 3, 4, 5, 6, 7, 8], dtype=int32)
+Degrees of freedom: 951476 [845360, 106116]
+  0 SNES Function norm 1.323506683264e-02
+  1 SNES Function norm 7.429551247338e-04
+  2 SNES Function norm 8.066607032182e-05
+  3 SNES Function norm 3.745159305695e-06
+  4 SNES Function norm 1.342936945672e-08
+  5 SNES Function norm 1.469327908529e-13
+Nonlinear firedrake_5_ solve converged due to CONVERGED_FNORM_ABS iterations 5
+drag=5.579055e+00    lift=1.061784e-02   err_drag=8.612487e-05  err_lift=1.045929e-04
+MESH: labels={'circle': [5, 6, 7, 8], 'wall': [1, 3], 'inflow': [4], 'outflow': [2]}
+mesh.exterior_facets.unique_markers=array([1, 2, 3, 4, 5, 6, 7, 8], dtype=int32)
+Degrees of freedom: 1356382 [1205200, 151182]
+  0 SNES Function norm 1.382789907631e-02
+  1 SNES Function norm 6.739443458119e-04
+  2 SNES Function norm 6.754689295222e-05
+  3 SNES Function norm 3.129656979393e-06
+  4 SNES Function norm 1.116190399458e-08
+  5 SNES Function norm 1.227717990480e-13
+Nonlinear firedrake_6_ solve converged due to CONVERGED_FNORM_ABS iterations 5
+drag=5.579249e+00    lift=1.061875e-02   err_drag=5.132331e-05  err_lift=1.856460e-05
+Running Firedrake on 32 MPI ranks.
+Running Firedrake on 32 MPI ranks.
+Running Firedrake on 32 MPI ranks.
+Running Firedrake on 32 MPI ranks.
+Running Firedrake on 32 MPI ranks.
+Running Firedrake on 32 MPI ranks.
+Running Firedrake on 32 MPI ranks.
+Running Firedrake on 32 MPI ranks.
+Running Firedrake on 32 MPI ranks.
+Running Firedrake on 32 MPI ranks.
+Running Firedrake on 32 MPI ranks.
+Running Firedrake on 32 MPI ranks.
+Running Firedrake on 32 MPI ranks.
+Running Firedrake on 32 MPI ranks.
+Running Firedrake on 32 MPI ranks.
+Running Firedrake on 32 MPI ranks.
+Running Firedrake on 32 MPI ranks.
+Running Firedrake on 32 MPI ranks.
+Running Firedrake on 32 MPI ranks.
+Running Firedrake on 32 MPI ranks.
+Running Firedrake on 32 MPI ranks.
+Running Firedrake on 32 MPI ranks.
+Running Firedrake on 32 MPI ranks.
+Running Firedrake on 32 MPI ranks.
+Running Firedrake on 32 MPI ranks.
+Running Firedrake on 32 MPI ranks.
+Running Firedrake on 32 MPI ranks.
+Running Firedrake on 32 MPI ranks.
+Running Firedrake on 32 MPI ranks.
+Running Firedrake on 32 MPI ranks.
+Running Firedrake on 32 MPI ranks.
+Running Firedrake on 32 MPI ranks.
+=== JOB END Sun Jun 29 15:23:52 UTC 2025 ===
