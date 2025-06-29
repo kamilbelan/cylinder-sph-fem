@@ -1,7 +1,0 @@
-<?xml version="1.0" ?>
-<VTKFile type="Collection" version="0.1" byte_order="LittleEndian">
-<Collection>
-<DataSet timestep="0" file="bench_flow/bench_flow_0.pvtu" />
-<DataSet timestep="1" file="bench_flow/bench_flow_1.pvtu" />
-</Collection>
-</VTKFile>
