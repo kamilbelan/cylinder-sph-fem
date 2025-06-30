@@ -25,6 +25,7 @@
 \usepackage{graphicx}
 \usepackage{subfig}
 \usepackage{tikz}
+\usepackage{float}
 \usetikzlibrary{intersections,calc}
 
 % ---------- Layout & Page Style ----------
@@ -66,7 +67,9 @@
 %\fullversiontrue
 
 \include{macros}
+
 \begin{document}
+
 
 \iffullversion
 % ======= Title Page =======
@@ -114,7 +117,7 @@
 \section{Introduction}
 \label{sec:intro}
 
-The goal of this project is to provide a single-case comparison between two numerical methods: \textit{Smoothed Particle Hydrodynamics (SPH)} and the \textit{Finite Element Method (FEM)}. While both of these are used in fluid dynamics, their properties differ greatly:
+The goal of this project is to provide a single case comparison between two numerical methods: \textit{Smoothed Particle Hydrodynamics (SPH)} and the \textit{Finite Element Method (FEM)}. Although both of these are used in fluid dynamics, their properties differ greatly:
 
 \begin{minipage}[t]{0.48\textwidth}
 	\underline{Smoothed Particle Hydrodynamics}
@@ -138,34 +141,34 @@ The goal of this project is to provide a single-case comparison between two nume
 	\end{itemize}
 \end{minipage}
 
-In our numerical experiments, the Smoothed Particle Hydrodynamics method has been implemented with the aid of the \texttt{SmoothedParticles.jl} package (\cite{kinclGloballyTimereversibleFluid2023}, \cite{kinclUnifiedDescriptionFluids2023}, \cite{kinclSimulationSuperfluidFountain2023}) written in the Julia programming language, whereas the Finite Element Method is implemented in the Firedrake project library (\cite{FiredrakeUserManual}) written in Python.
+In our numerical experiments, the Smoothed Particle Hydrodynamics method has been implemented with the aid of the \texttt{SmoothedParticles.jl} package (\cite{kinclGloballyTimereversibleFluid2023}, \cite{kinclUnifiedDescriptionFluids2023}, \cite{kinclSimulationSuperfluidFountain2023}) written in the Julia programming language, while the Finite Element Method is implemented in the Firedrake project library (\cite{FiredrakeUserManual}) written in Python.
 
-It should be noted this comparison is \textit{not really fair} - \texttt{SmoothedParticles.jl} has been written by a single PhD student throughout a year and is not being developed any further; on the contrary, Firedrake is actively being developed for about 10 years by a team of experts in the field.
+It should be noted that this comparison is \textit{not really fair} - \texttt{SmoothedParticles.jl} has been written by a single PhD student in a year and is not being developed any further; on the contrary, Firedrake is actively being developed for about 10 years by a team of experts in the field.
 
 \section{Problem description}
 \label{sec:setting}
 
-The two methods are compared by running the "flow around a cylinder benchmark" in two dimensions with the Reynolds number $\, \text{Re} \, = 20,$ as proposed in \cite{schaferBenchmarkComputationsLaminar1996}. Let us briefly investigate the setting of the problem (it can be found at \cite{featflowDFGFlowCylinder}).
+The two methods are compared by running the "flow around a cylinder benchmark" in two dimensions with the Reynolds number $\, \text{Re} \, = 20,$ as proposed in \cite{schaferBenchmarkComputationsLaminar1996}. Let us briefly investigate the setting of the problem (which can be found in \cite{featflowDFGFlowCylinder}).
 
 \subsection{Governing equations}
 \label{sec:equations}
-The task is to simulate a stationary flow of a viscous incompressible Newtonian fluid in a two dimensional channel geometry with a round (cylindrical) obstacle. The governing equations are
+The task is to simulate a stationary flow of a viscous incompressible Newtonian fluid in a two-dimensional channel geometry with a round (cylindrical) obstacle. The governing equations are
 
 \begin{align}
 	\label{eq:navier_stokes}
 	- \nu \laplace \vb{u} + \qty(\vb{u} \vdot \grad)\vb{u} + \grad p &= 0, \, \text{in} \,\Omega,\\
 	\divergence{\vb{u}} &= 0, \, \text{in} \, \Omega,
 \end{align}
-where $\vb{u} = \qty(u_1, u_2)$ is the velocity field, $\nu$ is the kinematic viscosity and $p$ is the pressure. The properties of the fluid read as
+where $\vb{u} = \qty(u_1, u_2)$ is the velocity field, $\nu$ is the kinematic viscosity, and $p$ is the pressure. The properties of the fluid read as
 
 \begin{align}
 	\label{eq:properties}
 	\rho &= 1.0,\\
 	\nu &= 0.001,
 \end{align}
-and the domain $\Omega$ is given as $\Omega = [0,2.2] \times [0,0.41] \setminus \text{B}_r\qty(\qty(0.2, 0.2)),$ where $\text{B}_r\qty(\qty(0.2,0.2)) \subset \R^2$ is a (closed) ball centered at $\qty(0.2, 0.2)$ with the radius $r$, which is taken to be $r = 0.05.$
+and the domain $\Omega$ is given as $\Omega = [0,2.2] \times [0,0.41] \setminus \text{B}_r\qty(\qty(0.2, 0.2)),$ where $\text{B}_r\qty(\qty(0.2,0.2)) \subset \R^2$ is a (closed) ball centred at $\qty(0.2, 0.2)$ with radius $r$, which is taken to be $r = 0.05.$
 
-\begin{figure}[h]
+\begin{figure}[H]
 	\label{fig:geometry}
 	\begin{center}
 		\includegraphics[width=0.8\textwidth]{problem_geometry.pdf}
@@ -173,7 +176,7 @@ and the domain $\Omega$ is given as $\Omega = [0,2.2] \times [0,0.41] \setminus 
 	\end{center}
 \end{figure}
 
-To solve the problem, boundary conditions have to be provided. Denote 
+To solve the problem, boundary conditions must be provided. Denote 
 \begin{align*}
 	\Gamma_1 &= [0,2.2] \times \qty{0},\\
 	\Gamma_2 &= [0,2.2] \times \qty{0.41}, \\
@@ -182,7 +185,7 @@ To solve the problem, boundary conditions have to be provided. Denote
 \end{align*}
 as the lower, upper, left and boundary wall. Denote also $S = \partial B_r\qty(\qty(0.2, 0.2))$ as the surface of the cylinder.
 
-No-slip boundary conditions for the velocity are prescribed on $\Gamma_1, \Gamma_2, S$ meaning
+The no-slip boundary conditions for the velocity are prescribed on $\Gamma_1, \Gamma_2, S$ meaning
 \begin{equation}
 	\label{eq:bc1}
 	\vb{u} = \vb{0}, \, \text{on} \, \Gamma_1 \cup \Gamma_2 \cup S,
@@ -218,12 +221,12 @@ and the resulting Reynolds number is
 \subsection{Evaluation}
 \label{sec:evaluation}
 
-In fact not the velocity field $\vb{u}$, which we are solving \ref{eq:navier_stokes} for, is of our interest in this benchmark. The quantites we are interested in are the drag and lift forces $F_D, F_L$
+In fact, the velocity field $\vb{u}$, which we are solving \ref{eq:navier_stokes} for, is not of our interest in this benchmark. The quantities we are interested in are the drag and lift forces $F_D, F_L$
 
 \begin{equation*}
 	\qty(F_D,F_L) = \int_{S}\bbsigma \vb{n}\dd{S},
 \end{equation*}
-where $\bbsigma = - p \tensorq{I} + 2 \nu \symvgrad$ is the stress tensor and $\vb{n}$ is the outer unit normal to the circle $S$. Realize the forces can also be calculated as
+where $\bbsigma = - p \tensorq{I} + 2 \nu \symvgrad$ is the stress tensor and $\vb{n}$ is the outer unit normal to the circle $S$. Realise that the forces can also be calculated as
 
 \begin{align}
 	\label{eq:forces}
@@ -239,7 +242,7 @@ From \ref{eq:forces} one can calculate the dimensionless \textit{drag} and \text
 	C_L &= \frac{2}{U_{\, \text{mean} \,}^{2} L}F_L.
 \end{align}
 
-Our calculated values of the coefficients $C_D, C_L$ will then be compared to the reference values measured by high order spectral methods in \cite{nabhHighOrderMethods1998}
+Our calculated values of the coefficients $C_D, C_L$ will then be compared to the reference values measured by high-order spectral methods in \cite{nabhHighOrderMethods1998}
 
 \begin{align}
 	\label{eq:ref_coeff}
@@ -261,7 +264,7 @@ where $d_{\, \text{cyl} \,} = 2 r$ is the diameter of the cylinder, so $d_{\, \t
 	\item the size of the particle in the case of SPH \footnote{In the used code, the size of a particle is denoted as $\dd{r}.$}
 \end{itemize}
 
-For the chosen values of $r$, the simulation is conducted by both of the methods and the following quantites are exported:
+For the chosen values of $r$, the simulation is conducted by both of the methods and the following parameters are exported:
 
 \begin{itemize}
 	\item the relative errors $\varepsilon_D, \varepsilon_L$ of the drag and lift coefficents, computed as
@@ -269,15 +272,202 @@ For the chosen values of $r$, the simulation is conducted by both of the methods
 			\varepsilon_D = \frac{\abs{C_D - C_D^{\text{ref}}}}{C_D^{\text{ref}}},
 		\]
 		and similarly for $\varepsilon_L,$
+	\item the total error
+		\[
+			\varepsilon = \frac{\abs{\sqrt{C_D^{2}+C_L^{2}}-\sqrt{C_D^{\, \text{ref} \,2} + C_L^{\, \text{ref}\, 2}}}}{\sqrt{C_D^{\, \text{ref} \,2} + C_L^{\, \text{ref} \,2}}}
+		\]
 	\item the number $N$, denoting the number of degrees of freedom in the case of FEM or the number of particles in the case of SPH, needed to obtain the accuracy $\varepsilon_D, \varepsilon_L,$
-	\item the CPU time needed to obtain the accuracy $\varepsilon_D, \varepsilon_L.$
+	\item the \textit{total} CPU time needed to run the simulation with the chosen $r$.
 \end{itemize}
+
+As the author is currently working on the implementation of a version of SPH with a adaptive smoothing length (from \cite{sigalottiAdaptiveSPHMethod2009}), aside the "classical SPH", with a fixed smoothing length, the benchmarks have been run also using the (test version of) "adaptive SPH" to obtain some results that might prove useful in the future.
 
 \section{Results}
 \label{sec:results}
+The results are greatly influenced by the inability of SPH to produce an accurate estimate of $C_D, C_L$, even for very small particle sizes (\textit{i.e.}, for vey small $r$.) On the other hand, FEM has been able to compute the coefficients with very high precision reliably.  
+
+The choice of parameters $r$ is thus the following:
+
+\begin{table}[h]
+	\caption{Choice of the "fineness" parameter $r$}
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|c|c|}\hline
+			$r$ &  
+			0.079 & 
+			0.063 &
+			0.052 &
+			0.045 &
+			0.039 &
+			0.031 &
+			0.026\\ \hline
+		\end{tabular}
+		\label{tab:pars}
+	\end{center}
+\end{table}
+
+The values of $r$ have been chosen empirically so that the SPH simulation finishes in a reasonable time. It is meaningless to take $r$ even smaller, as it most probably would not increase the accuracy\footnote{It might be useful to investigate some other properties of SPH when taking $r$ smaller, but we are mainly focused on the accuracy of estimating the drag and lift coefficients.} of SPH in this benchmark - even though it would increase the accuracy of FEM. Since we are, however, interested in the comparisons of these methods, the parameters $r$ were chosen in such a way that both methods provide some comparable results.
+
+All computations have been performed with the use of the computational cluster Snhurka, which allows computational jobs to run with a large number of CPU threads. In our case, the SPH simulations have been run on 16 CPU threads and the FEM simulations on 32 MPI ranks (for details, see \texttt{.sh} files in the github repositary \href{https://gitlab.karlin.mff.cuni.cz/belank/sph-x-fenics_nmmo403/-/blob/main/scripts/sph/job_classical.sh?ref_type=heads}(here) and \href{https://gitlab.karlin.mff.cuni.cz/belank/sph-x-fenics_nmmo403/-/blob/main/scripts/firedrake/job_firedrake.sh?ref_type=heads}(here).) However, the scripts we have used only measure the time it took to compute the simulation with the provided computational resources, \textit{i.e.}, the time the 16 threads/ 32 MPI ranks were computing. So, tho provide a fair comparison between the two methods, the CPU time needs to be \textit{multiplied} by 16 in the case of SPH and by 32 in the case of FEM.
+
+\subsection{Accuracy}
+\label{sec:accuracy}
+
+How accurately can the methods compute the drag and lift coefficients? We examine the dependence of the accuracy on
+\begin{itemize}
+	\item the spatial resolution $r$,
+	\item the number of degrees of freedom,
+	\item the CPU time.
+\end{itemize}
+
+\subsubsection{Dependence on the spatial resolution $r$}
+\label{sec:errr}
+
+First, let us present how accurate our results are for various values of the parameter $r.$
+
+\begin{figure}[H]
+	\includegraphics[width=\textwidth]{../../results/p_rD.pdf}
+	\caption{Dependency of the relative error of the drag coefficent on $r$}
+	\label{fig:prD}
+\end{figure}
+
+\begin{figure}[H]
+	\includegraphics[width=\textwidth]{../../results/p_rL.pdf}
+	\caption{Dependency of the relative error of the lift coefficent on $r$}
+	\label{fig:prL}
+\end{figure}
+
+\begin{figure}[H]
+	\includegraphics[width=\textwidth]{../../results/p_rT.pdf}
+	\caption{Dependency of the total relative error on $r$}
+	\label{fig:prT}
+\end{figure}
+
+The results are shown in the figures (both $x$ and $y$ are logarithmic) \ref{fig:prD}, \ref{fig:prL}, \ref{fig:prT}. It is evident that the relative error of both coefficients and also the total relative error is smaller in the case of FEM. The best values are
+
+\begin{table}[H]
+	\caption{Smallest values of the relative errors and their corresponding $r$}
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|}\hline
+			method & $\varepsilon_D$ & $\varepsilon_L$ & $\varepsilon$ & r \\ \hline \hline
+			classical SPH & $5.4 \cdot 10^{-2}$& 0.89 & $5.5 \cdot 10^{-2}$ & $0.079 / 0.039 / 0.079$  \\
+			adaptive SPH & $3.1 \cdot 10^{-2}$ & 1.40 & $3.2 \cdot 10^{-2}$ & $ 0.079 / 0.063 / 0.079$  \\
+			FEM & $5.13 \cdot 10^{-5}$ &$ 1.85 \cdot 10^{-5}$ & $5.13 \cdot 10^{-5}$& $0.026 / 0.026 / 0.026$\\  \hline
+		\end{tabular}
+		\label{tab:best_eps}
+	\end{center}
+\end{table}
+Also, it is interesting that in the case of SPH, the relative error of the lift coefficent is more than two orders of magnitude larger than the relative error of the drag coefficent \footnote{The total error is not influenced very much by this however, as $C_D$ is much larger than $C_L$}; no such discrepancy is present in the case of FEM.
+
+Notice also the monotone decrease of the error as $r$ becomes smaller in the case of FEM. This behaviour is not present in the case of SPH - the best results have paradoxically been obtained for the \textit{ highest} value of $r$.
+
+\begin{figure}[H]
+	\includegraphics[width=\textwidth]{../../results/grid_r_error.pdf}
+	\caption{Summary of the dependencies of the relative errors on $r$.}
+	\label{fig:grT}
+\end{figure}
+
+
+\subsubsection{Dependence on degrees of freedom}
+\label{sec:errdof}
+Next, we examine how the accuracy scales with the number of degrees of freedom. 
+
+\begin{figure}[H]
+	\includegraphics[width=\textwidth]{../../results/p_dofD.pdf}
+	\caption{Dependence of the relative error of the drag coefficient on degrees of freedom.}
+	\label{fig:pdofD}
+\end{figure}
+
+\begin{figure}[H]
+	\includegraphics[width=\textwidth]{../../results/p_dofL.pdf}
+	\caption{Dependence of the relative error of the lift coefficient on degrees of freedom.}
+	\label{fig:pdofL}
+\end{figure}
+
+\begin{figure}[H]
+	\includegraphics[width=\textwidth]{../../results/p_dofT.pdf}
+	\caption{Dependence of the total error on degrees of freedom.}
+	\label{fig:pdofT}
+\end{figure}
+
+\begin{figure}[H]
+	\includegraphics[width=\textwidth]{../../results/grid_dof_error.pdf}
+	\caption{Summary of the dependences of the relative errors on degrees of freedom.}
+	\label{fig:gdofT}
+\end{figure}
+
+The results are presented in \ref{fig:pdofD}, \ref{fig:pdofL}, \ref{fig:pdofT}, \ref{fig:gdofT}. Again, FEM behaves as expected - the error decreases with the increase of the degrees of freedom, but SPH behaves quite non-sensically - the best results are not obtained for the greatest number of particles (degrees of freedom). Notice this is as in the previous case - smaller particle sizes/more particles do not necessarily lead to better accuracy.
+
+\subsubsection{Dependence on CPU time}
+\label{sec:errCPU}
+
+Finally, we compare the efficiency of the methods by comparing the accuracy with CPU time, \textit{, i.e.,}, how accurate can our results be for the given CPU time. 
+
+\begin{figure}[H]
+	\includegraphics[width=\textwidth]{../../results/p_CPUD.pdf}
+	\caption{Dependence of the relative error of the drag coefficient on CPU time}
+	\label{fig:pCPUD}
+\end{figure}
+
+\begin{figure}[H]
+	\includegraphics[width=\textwidth]{../../results/p_CPUL.pdf}
+	\caption{Dependence of the relative error of the lift coefficient on CPU time}
+	\label{fig:pCPUL}
+\end{figure}
+
+\begin{figure}[H]
+	\includegraphics[width=\textwidth]{../../results/p_CPUT.pdf}
+	\caption{Dependence of the total error on CPU time}
+	\label{fig:pCPUT}
+\end{figure}
+
+\begin{figure}[H]
+	\includegraphics[width=\textwidth]{../../results/grid_cpu_error.pdf}
+	\caption{Summary of the dependencies of the relative errors on CPU time}
+	\label{fig:gCPUT}
+\end{figure}
+
+The results \ref{fig:pCPUD}, \ref{fig:pCPUL}, \ref{fig:pCPUT}, \ref{fig:gCPUT} show that not only FEM produces more accurate results, but also in less CPU time, \textit{, i.e.}, it is overall more efficient.
+
+\subsection{CPU time}
+\label{sec:cpu_time}
+We have so far mainly discussed the accuracy of both methods - how close are the calculated drag and lift coefficients to the reference ones \ref{eq:ref_coeff}. It is also useful to examine how the CPU time scales with the spatial resolution parameter $r$ and with the degrees of freedom.
+
+\begin{figure}[H]
+	\includegraphics[width=\textwidth]{../../results/p_rCPU.pdf}
+	\caption{Dependency of CPU time on the parameter $r$}
+	\label{fig:prCPU}
+\end{figure}
+
+\begin{figure}[H]
+	\includegraphics[width=\textwidth]{../../results/p_dofCPU.pdf}
+	\caption{Dependency of CPU time on degrees of freedom}
+	\label{fig:pdofCPU}
+\end{figure}
+
+\begin{figure}[H]
+	\includegraphics[width=\textwidth]{../../results/grid_rdof_cpu.pdf}
+	\caption{Summary of the dependencies of the CPU time on $r$ and degrees of freedom}
+	\label{fig:grCPU}
+\end{figure}
+
+The figure \ref{fig:prCPU} shows that for both methods, the CPU time increases with increasing spatial resolution of the benchmark, which is natural. The figure \ref{fig:pdofCPU} asserts that the CPU time increases with increasing degrees of freedom, even though SPH again exhibits some unexpected behaviour.
 
 \section{Conclusion}
 \label{sec:conclusion}
+
+The "flow around a cylinder" benchmark has been conducted using three numerical schemes: classical SPH, adaptive SPH and FEM, for 7 values of a dimensionless spatial resolution parameter \ref{tab:pars}. In each of these 7 cases, the drag \& and lift coefficents $C_D, C_L$ have been calculated together with the number of degrees of freedom (\textit{ that is,}, the number of particles) and the CPU time.
+
+The computed values of $C_D, C_L$ were compared with the reference values \ref{eq:ref_coeff}. From our results \ref{tab:best_eps} it follows the Finite Element Method proved to be the most accurate, with the total relative error being $\approx 5.15 \cdot 10^{-5}$. Smoothed Particles Hydrodynamics provided results with the accuracy of about $5.5 \cdot 10^{-2}$ and $3.2 \cdot 10^{-2}$ for the adaptive scheme respectively, meaning no significant improvement has been gained by introducing the adaptive scheme. It has been noticed that, especially the lift coefficient $C_L$ is computed with a very large relative arror by SPH, although it does not influence the total relative error significantly. Strangely, SPH produced its best results with the coarsest spatial resolution.
+We can thus conclude that FEM was shown to be more accurate in this benchmark.
+
+The computed accuracy has also been related to the number of degrees of freedom and the CPU time. In both of these cases, FEM proved the expected behaviour: the accuracy increases with the number of degrees of freedom and the available CPU time. In contrast, the behaviour of SPH is much more involved: Since the best results are, in fact, \textit{ not} obtained in the simulation with the \textit{finest} spatial resolution, \textit{ that is,}, in the case of the largest number of particles and the longest CPU time needed to finish the simulation, it is not true that the accuracy of SPH increases with given CPU time or with increasing particles. This behaviour is also shared by the adaptive scheme. 
+If one measures the efficiency of a method as the ratio "accuracy of the results/computational time", we can conclude that, in our benchmark, FEM was shown to be more efficient.
+
+Finally, we have investigated how the computational time scales with the spatial resolution and with the size of the problem (degrees of freedom/number of particles). 
+These results are unsurprising: both methods exhibit an increase in CPU time with the increase of spatial resolution/degrees of freedom. 
+
+Consequently, the Finite Element Method has shown to perform better in all studied aspects of our benchmark. Smoothed Partice Hydrodynamics has not only been unable to provide comparably accurate results, but also exhibits strange behaviour, such as when the \textit{increase} of the spatial resolution (and a consequent increase of CPU time) leads to the \textit{decrease} of the accuracy. This is not a valuable property of any numerical method.
+However, one should be careful when extrapolating these results: not only is there a massive difference in the level of software implementation of both methods (see \ref{sec:intro}), the use case of both methods is not exactly the same; for instance, SPH is used in shock modelling, free surface flows, and other areas wherein FEM exhibits worse performance. All in all, it is, however, safe to say that, \textit{in our benchmark}, the Finite Element Method has proven to be better performing in all considered areas.
 
 % ---------- Bibliography ----------
 \FloatBarrier

@@ -13,23 +13,23 @@ df_fem           = CSV.read("firedrake_results.csv", DataFrame)
 ref_drag=5.57953523384
 ref_lift=0.010618948146
 ref_norm  = sqrt(ref_drag^2 + ref_lift^2)
- 
+
 function total_error(d::AbstractVector, l::AbstractVector, refnorm)
-    norm  = sqrt.(d.^2 .+ l.^2)              
-    return abs.(norm .- refnorm) ./ refnorm    
+	norm  = sqrt.(d.^2 .+ l.^2)              
+	return abs.(norm .- refnorm) ./ refnorm    
 end
 
 toterr_sph_classical = total_error(df_sph_classical.drag,
-                                   df_sph_classical.lift,
-                                   ref_norm)
+				   df_sph_classical.lift,
+				   ref_norm)
 
 toterr_sph_adaptive  = total_error(df_sph_adaptive.drag,
-                                   df_sph_adaptive.lift,
-                                   ref_norm)
+				   df_sph_adaptive.lift,
+				   ref_norm)
 
 toterr_fem           = total_error(df_fem.drag,
-                                   df_fem.lift,
-                                   ref_norm)
+				   df_fem.lift,
+				   ref_norm)
 
 df_sph_classical[!,:err_tot] = toterr_sph_classical
 df_sph_adaptive[!,:err_tot]  = toterr_sph_adaptive
